@@ -74,12 +74,12 @@
 * the data connection is established on server port 20.
 * FTP transfers the data over data connection. FTP only opens a data connection when a client issues a command requiring a data transfer, such as a request to retrieve a file, or to view a list of the files available
 
-![[canvas.png]]
+![FTP control and data connection](../../Assets/Networking/canvas.png)
 
 * The client FTP application is built with a protocol interpreter (PI), a data transfer process (DTP), and a user interface.
 * The server FTP application typically only consists of a PI and DTP
 
-![[canvas.webp]]
+![FTP client-server transfer flow](../../Assets/Networking/canvas.webp)
 
 ## HTTP
 ## Telnet
