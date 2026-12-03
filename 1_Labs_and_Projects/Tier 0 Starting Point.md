@@ -16,7 +16,7 @@ An SMB-enabled storage on the network is called a ***share*** .
 If SMB allows clients to create, edit, retrieve, and remove files on a share, there is a clear need for an authentication mechanism. At a user level, SMB clients are required to provide a username/password combination to see or interact with the contents of the SMB share.
 A network administrator can sometimes make mistakes and accidentaly allow logins without any valid credentials or using either guest accounts or anonymous log-ons .
 
-![[Pasted image 20260813001206.png]]
+![SMB connection and authentication flow](../Assets/Networking/Pasted%20image%2020260813001206.png)
 
 ### Foothold
 **smbclient** :  is a command-line tool in the Samba suite that lets Linux and Unix systems connect to SMB/CIFS file shares and printers on Windows or network servers .

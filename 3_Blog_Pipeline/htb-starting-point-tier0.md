@@ -29,7 +29,7 @@ A network scan revealed 1 open port, with the primary attack surface being an ex
 sudo nmap -sV 10.129.41.186
 ```
 
-![[meow_nmap.svg]]
+![Meow Nmap scan](../Assets/tier-0/meow_nmap.svg)
 
 ## 2. Exploitation (Foothold)
 Because the service failed to enforce **Authentication**, I was able to *Login as Root User* on the Telnet Service **without a Password**.
@@ -39,13 +39,13 @@ Because the service failed to enforce **Authentication**, I was able to *Login a
 telnet 10.129.41.186 23
 ```
 
-![[meow_telnet.svg]]
+![Meow Telnet login](../Assets/tier-0/meow_telnet.svg)
 
 The Telnet login already yielded a `root` shell, so no additional privilege‑escalation commands were required.
 
 Now, Flag was present at the root directory itself.
 
-![[meow_flag.svg]]
+![Meow flag](../Assets/tier-0/meow_flag.svg)
 
 ## 3. Remediation
 To secure this, system administrators must implement the following:
@@ -72,7 +72,7 @@ A network scan revealed 1 open port, with the primary attack surface being an ex
 sudo nmap -sV 10.129.41.176
 ```
 
-![[fawn_nmap.svg]]
+![Fawn Nmap scan](../Assets/tier-0/fawn_nmap.svg)
 
 ## 2. Exploitation (Foothold)
 Because the service failed to enforce **Login Authentication**, I was able to **Login** to **FTP service** on the machine.
@@ -82,13 +82,13 @@ Because the service failed to enforce **Login Authentication**, I was able to **
 ftp 10.129.41.176
 ```
 
-![[fawn_ftp.svg]]
+![Fawn anonymous FTP login](../Assets/tier-0/fawn_ftp.svg)
 
 I authenticated using the username `anonymous` and a blank password, which granted access to the internal directory structure.
 
 After logging into FTP, I was able to access the files on the machine, followed by downloading the `flag.txt` with `get` command to my local machine.
 
-![[fawn_flag.svg]]
+![Fawn flag](../Assets/tier-0/fawn_flag.svg)
 
 ## 3. Remediation
 To secure FTP Service, system administrators must implement the following:
@@ -115,7 +115,7 @@ A network scan revealed 4 open ports, with the primary attack surface being an e
 sudo nmap -sV 10.129.41.222
 ```
 
-![[dancing_nmap.svg]]
+![Dancing Nmap scan](../Assets/tier-0/dancing_nmap.svg)
 
 ## 2. Exploitation (Foothold)
 Using `smbclient`, I initiated a null session to list available shares. This revealed a custom share named `WorkShares` that permitted unauthenticated connections, because the service failed to enforce **authentication**, I was able to *Access the Directories and Files* on the Share.
@@ -125,12 +125,12 @@ Using `smbclient`, I initiated a null session to list available shares. This rev
 smbclient -L //10.129.41.222
 ```
 
-![[dancing_enum2.svg]]
+![Dancing SMB share enumeration](../Assets/tier-0/dancing_enum2.svg)
 
 After getting the access to Files and Directories, I Enumerated through available files and got the `flag.txt` in one of the Directories.
 Lastly, Downloaded the file by `get` command to the Local Machine.
 
-![[dancing_smb_flag.svg]]
+![Dancing SMB flag](../Assets/tier-0/dancing_smb_flag.svg)
 
 ## 3. Remediation
 To secure SMB service, system administrators must implement the following:
@@ -156,7 +156,7 @@ A network scan revealed 1 open port, with the primary attack surface being an ex
 sudo nmap -p- -sV 10.129.78.26
 ```
 
-![[redeemer_nmap.svg]]
+![Redeemer Nmap scan](../Assets/tier-0/redeemer_nmap.svg)
 
 ## 2. Exploitation (Foothold)
 Because the service failed to enforce **Password Authentication**, I was able to connect using command line tool `redis-cli` without needing to know a password.
@@ -166,13 +166,13 @@ Because the service failed to enforce **Password Authentication**, I was able to
 redis-cli -h 10.129.78.26
 ```
 
-![[redeemer_redis.svg]]
+![Redeemer Redis connection](../Assets/tier-0/redeemer_redis.svg)
 
 Once connected, database enumeration via the `INFO` command gave information regarding the redis version and others, but an important information was in `Keyspace` section, it told that there is only **1 database with 4 keys** `db0:keys=4`. (As shown in the above screenshot, some of the content that was not significant for our concern was snipped out)
 
 After knowing there is only 1 database with id `db0`, I used `select` command to query on that database and then enumerated the keys with command `keys *`.
 
-![[redeemer_flag.svg]]
+![Redeemer flag](../Assets/tier-0/redeemer_flag.svg)
 
 Key Enumeration revealed `flag` key, then I retrieved the value stored in the flag key using the `get` command.
 

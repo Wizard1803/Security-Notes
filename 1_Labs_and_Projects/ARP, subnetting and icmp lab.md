@@ -12,7 +12,7 @@ ping PC3 from PC1
 
 ### Observations:
 
-![[icmp and arp.png]]
+![Packet Tracer ICMP and ARP event list](../Assets/Networking/icmp%20and%20arp.png)
 
 
 * PC1 generated a ICMP echo request (ping), with destination ip address as 10.0.0.1
