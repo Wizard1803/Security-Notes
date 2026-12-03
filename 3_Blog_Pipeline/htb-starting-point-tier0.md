@@ -1,3 +1,4 @@
+https://piyushblogss.hashnode.dev/htb-starting-point-tier-0
 # The Danger of Low-Hanging Fruit: Lessons from HTB Starting Point (Tier 0)
 
 *(Note: All techniques discussed here were executed in authorized Hack The Box lab environments for Learning purposes only.)*

@@ -1,3 +1,4 @@
+
 # Vaccine
 (medium)
 ftp +zip2john + hash cracking + reverse shell + linux sudo privilege escalation
