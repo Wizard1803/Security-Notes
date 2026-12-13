@@ -6,7 +6,7 @@ refer file for topology diagram
 
 PC1,PC2, and router are in 192.168.1.0/24 subnet
 now PC3 is in 10.0.0.1/24
-
+??
 what was done in it?
 ping PC3 from PC1
 

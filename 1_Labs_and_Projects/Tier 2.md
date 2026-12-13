@@ -1,4 +1,3 @@
-
 # Vaccine
 (medium)
 ftp +zip2john + hash cracking + reverse shell + linux sudo privilege escalation
@@ -22,7 +21,12 @@ from there we executed the command and opened the vi editor on that file, now we
 in the editor we typed the commands from gtfobins, it opened a shell in that and by crosschecking we got : whoami root :)
 system flag was in root directory
 
-## Things to remember, learn
+## Things to remember, learnTier 2
 Reverse shell payloads practice
 url query string checking or tests for vulnerabilities
 practice abusing privileges to escalate
+
+---
+# Oopsie
+Linux
+
