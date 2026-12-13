@@ -62,7 +62,83 @@
 
 ### VoIP (Voice over IP)
 
+### Routing 
+* Router with each packet :
+	1. Receives a frame, strips the L2 header, and reads the **destination IP**.
+	2. Looks it up in the **routing table**.
+	3. Finds the **best match**, then ARPs for the next hop's MAC (if not cached), builds a new frame, and forwards.
+	4. Decrements **TTL** by 1. If TTL hits 0, it drops the packet and sends ICMP Time Exceeded.
+	5. If nothing matches and there's no default route, it drops the packet and sends ICMP "destination unreachable".
 
+* **Three kinds of entries:**
+	- **Connected:** networks directly attached to its interfaces (added automatically)
+	- **Static:** typed in by an admin
+	- **Default (`0.0.0.0/0`):** "anything not listed goes here" (usually towards the internet)
+
+**Longest prefix wins.** If a table has `10.0.0.0/8` and `10.1.1.0/24`, a packet to 10.1.1.5 uses the /24
+
+### When two routes have the same prefix
+The router compares **administrative distance (AD)**, a trust rating where lower is better:
+
+| Source    | AD  |
+| --------- | --- |
+| Connected | 0   |
+| Static    | 1   |
+| OSPF      | 110 |
+| RIP       | 120 |
+Longest prefix is checked first, then AD, then metric.
+
+> **on a compromised host, `ip route` / `route print` shows which networks it can reach. That is how you find pivot targets.**
+> The first thing to check on a compromised host is `ip route` (Linux) or `route print` (Windows). Extra routes or a second interface point to other networks, which are your pivot targets.
+#### Static vs dynamic routing
+
+- **Static:** you type the routes. Simple, predictable and invisible to attackers on the wire, but it doesn't adapt to failures and doesn't scale.
+- **Dynamic:** routers exchange routes with each other (RIP, OSPF, BGP, EIGRP) and adapt when a link fails. These are Tier 3 for us, so you only need the idea: routers share what they know, and that's why a dynamic protocol can be abused if its messages aren't authenticated.
+
+## NAT (Network Address Translation)
+* IPv4 ran short, and private ranges can't be routed on internet.
+* Private ranges :
+		* 10.0.0.0/8
+		* 172.16.0.0/12
+		* 192.168.0.0/16
+
+| Term              | Meaning                                                      |
+| ----------------- | ------------------------------------------------------------ |
+| **Inside local**  | The host's private IP (192.168.1.10)                         |
+| **Inside global** | The same host's public IP as seen from outside (203.0.113.5) |
+| **Outside**       | The remote server                                            |
+### Types of NAT
+
+|Type|Mapping|Used for|
+|---|---|---|
+|**Static NAT**|1 private IP ↔ 1 fixed public IP|Publishing a server (inbound access works)|
+|**Dynamic NAT**|Private IPs ↔ a **pool** of public IPs (first come, first served)|Rare today|
+|**PAT / NAT overload**|Many private IPs ↔ **1 public IP**, separated by **port numbers**|Home and office routers|
+#### How PAT works, step by step
+1. PC1 (192.168.1.10:50001) sends to 8.8.8.8:80.
+2. The router rewrites the **source** to 203.0.113.5:40001 and records it in the NAT table.
+3. The reply arrives for 203.0.113.5:40001. The router looks it up, rewrites the **destination** back to 192.168.1.10:50001, and forwards it.
+4. Unsolicited traffic (no table entry) is dropped.
+
+* NAT rewrites addresses in the **IP header** and the **ports in the TCP/UDP header**, and recalculates the checksums.
+
+**Red team link:**
+- Reverse shells work because the target initiates the connection.
+- On an internal pentest, you're usually behind the target's NAT too, so your callback address must be reachable from them.
+- A host's **public IP ≠ its real IP**: many machines share one public IP, so don't treat a public IP as one machine in your scope.
+
+## IPv6
+* **128-bit** addresses written in hex, e.g. `2001:db8:1::10`. `::` replaces one run of zero groups, and leading zeros can be dropped.
+- **No broadcast.** It uses **multicast** and **NDP (Neighbor Discovery Protocol)** instead of ARP.
+- Address types:
+    - **Link-local** `fe80::/10`: auto-assigned on every interface, works only on the local segment
+    - **Global unicast** `2000::/3`: routable internet addresses
+    - **Unique local** `fc00::/7`: the IPv6 equivalent of private addresses
+    - **Loopback** `::1`
+- **Auto-configuration (SLAAC):** hosts build their own address from a router's advertisement, with no DHCP needed.
+- NAT is generally not used, because there are plenty of addresses.
+
+**Why it matters for red team:** Windows enables IPv6 by default and prefers it, even on networks that only run IPv4. An attacker can send **rogue router advertisements or DHCPv6 replies** (tools like **mitm6**) and become the victim's DNS server. This is a classic way to start AD attacks (relay attacks through ntlmrelayx). Defenders often forget IPv6 exists, so scanning it often reveals extra attack surface.
 ## Related
 - [[1. Computer Networking]]
 - [[Data Link Layer]]
